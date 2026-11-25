@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import './styles/App.css'
+import './styles/detailsPage.css'
 import locations from './places.json'
 
 export default function DetailsPage() {
