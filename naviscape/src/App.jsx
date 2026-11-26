@@ -3,7 +3,6 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import './styles/App.css'
 import locations from './places.json'
-import DetailsPage from './location-details'
 import LocationCard from './LocationCard'
 import { LoginForm } from './features/auth/LoginForm'
 import { UserStatus } from './features/auth/UserStatus'
@@ -15,6 +14,7 @@ function App() {
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [sortOption, setSortOption] = useState("name-ascending");
+    const DetailsPage = lazy(() => import('./location-details.jsx'));
 
     // This is so we can extract unique categories from the locations data dynamically
     const categories = Array.from(new Set(locations.map((location) => location.categories["0"]).filter(Boolean))
