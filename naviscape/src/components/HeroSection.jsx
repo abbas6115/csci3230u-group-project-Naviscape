@@ -3,7 +3,7 @@ import locations from '../places.json'
 import SearchFilterSortControls from './SearchFilterSortControls'
 import DisplayCard from './DisplayCard'
 
-export default function HeroSection({ onLocationSelect }) {
+export default function HeroSection() {
     const [searchQuery, setSearchQuery] = useState('')
     const [selectedCategory, setSelectedCategory] = useState('All')
     const [sortOption, setSortOption] = useState('name-ascending')
@@ -58,7 +58,6 @@ export default function HeroSection({ onLocationSelect }) {
             </section>
             <DisplayCard
                 locations={filteredLocations}
-                onLocationSelect={onLocationSelect}
             />
         </>
     )

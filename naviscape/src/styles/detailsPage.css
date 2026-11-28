@@ -1,0 +1,30 @@
+.item-details{
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  padding: .5rem;
+}
+
+.item-detail-body{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column; 
+
+    margin-top: 5vh;
+    margin-left: 15vw;
+    margin-right: 15vw;
+
+    padding: 1rem;
+    border: var(--body-border-color) solid 1px;
+    border-radius: 10px;
+    color: var(--body-text-color); 
+}
+
+.attraction-details img{
+    width: auto;
+    height: 10rem;
+    border-radius: 10px;
+}

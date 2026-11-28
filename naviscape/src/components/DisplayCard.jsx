@@ -1,6 +1,6 @@
 import LocationCard from '../LocationCard'
 
-export default function DisplayCard({ locations, onLocationSelect }) {
+export default function DisplayCard({locations}) {
     return (
         <div className="display-card">
             {locations.length > 0 ? (
@@ -8,7 +8,6 @@ export default function DisplayCard({ locations, onLocationSelect }) {
                     <LocationCard
                         key={location.id}
                         {...location}
-                        viewOnClick={() => onLocationSelect(location)}
                     />
                 ))
             ) : (

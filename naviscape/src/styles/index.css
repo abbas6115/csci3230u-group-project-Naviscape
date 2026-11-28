@@ -39,17 +39,9 @@ a {
   justify-content: left;
   padding: 1.25rem clamp(1.25rem, 5vw, 5rem);
   color: #000000;
-  /* background: var(--main-theme-color); */
+  background: var(--main-theme-color);
 }
 
-.site-header::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 -20rem;
-  background: var(--main-theme-color);
-  pointer-events: none;
-}
 
 .card {
   width: 330px;
@@ -262,31 +254,6 @@ button {
   justify-content: center;
   z-index: 1;
   padding: .5rem;
-}
-
-.item-detail-body{
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column; 
-    width: 40%;
-    padding: 1rem;
-    border: var(--body-border-color) solid 1px;
-    color: var(--body-text-color); 
-    background-color: var(--background-color);
-    border-radius: 10px;
-    overflow-y: scroll;
-}
-
-.attraction-details img{
-    height: 10rem;
-    border-radius: 10px;
-    font-size: 1rem;
-}
-.attraction-details .category-list{
-    list-style: none;
-    flex-wrap: wrap;
-    flex-direction: row;
 }
 
 .site-navigation .button-login {

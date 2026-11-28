@@ -1,14 +1,13 @@
-import { Suspense, useState } from 'react'
+import { useState } from 'react'
+import { lazy, Suspense } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import './styles/App.css'
 import DetailsPage from './location-details'
 import { LoginForm } from './features/auth/LoginForm'
 import { UserStatus } from './features/auth/UserStatus'
-import { Route, Routes } from 'react-router-dom'
 import HeroSection from './components/HeroSection'
 
 function App() {
-    const [viewLocationDetail, setViewLocationDetail] = useState(null)
-    const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false)
     const [currentUser, setCurrentUser] = useState(null)
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
     const handleLoginSuccess = (user) => {
@@ -35,13 +34,10 @@ function App() {
             <main id="top">
                 <Suspense fallback={<p>Loading...</p>}>
                     <Routes>
-                        <Route path="/" element={ <HeroSection onLocationSelect={(location) => {
-                                        setViewLocationDetail(location)
-                                        setIsDetailsModalOpen(true)
-                                    }}
-                                />
+                        <Route path="/" element={ <HeroSection />
                             }
                         />
+                        <Route path="/location-details/:id" element={<DetailsPage />} />
                     </Routes>
                 </Suspense>
 
@@ -58,12 +54,7 @@ function App() {
                             />
                         </div>
                     </div>
-                )}
-
-                {/* details page modal */}
-                {isDetailsModalOpen && (<div className='item-details' onClick={() => { setIsDetailsModalOpen(false); }}>
-                    <DetailsPage key={viewLocationDetail.id} {...viewLocationDetail} onDetailsClick={(e) => { e.stopPropagation() }} />
-                </div>)}
+                )} 
             </main>
         </>
     )
