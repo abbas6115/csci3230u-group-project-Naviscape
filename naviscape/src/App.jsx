@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import './styles/App.css'
 import locations from './places.json'
 import DetailsPage from './location-details'
-import LocationCard from './LocationCard'
 import { LoginForm } from './features/auth/LoginForm'
 import { UserStatus } from './features/auth/UserStatus'
-import SearchFilterSortControls from './components/SearchFilterSortControls'
+import { BrowserRouter, Route, Routes } from 'react-router-dom' 
+import HeroSection from './components/HeroSection'
+import DisplayCard from './components/DisplayCard'
 
 function App() {
     const [viewLocationDetail, setViewLocationDetail] = useState(null)
@@ -68,31 +69,29 @@ function App() {
             </header>
 
             <main id="top">
-                <section className="hero">
-                    <div className="hero-content">
-                        <h1>Welcome to Naviscape</h1>
-                        <p>A brand new way to find the best places all over!</p>
-                        <SearchFilterSortControls
-                            searchQuery={searchQuery}
-                            onSearchChange={setSearchQuery}
-                            selectedCategory={selectedCategory}
-                            onCategoryChange={setSelectedCategory}
-                            sortOption={sortOption}
-                            onSortChange={setSortOption}
-                            categories={categories}
-                        />
-                    </div>
-                </section>
+                <HeroSection
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                    selectedCategory={selectedCategory}
+                    onCategoryChange={setSelectedCategory}
+                    sortOption={sortOption}
+                    onSortChange={setSortOption}
+                    categories={categories}
+                />
 
-                <div className="display-card">
-                    {filteredLocations.length > 0 ? (
-                        filteredLocations.map((location) => (
-                            <LocationCard key={location.id} {...location} viewOnClick={() => { setViewLocationDetail(location); setIsDetailsModalOpen(true); }}></LocationCard>
-                        ))
-                    ) : (
-                        <p>No locations found.</p>
-                    )}
-                </div>
+                <DisplayCard
+                    locations={filteredLocations}
+                    onLocationSelect={(location) => {
+                        setViewLocationDetail(location)
+                        setIsDetailsModalOpen(true)
+                    }}
+                />
+
+                <Suspense fallback={<p>loading...</p>}>
+                <Routes>
+                    <Route path="/" element={<HeroSection />}></Route>
+                </Routes>
+                </Suspense>
 
                 <div className="bottom-city-fader">
                     <img src="src/assets/city-background.png" alt="City Skyline Background" className="faded-city-img"></img>
