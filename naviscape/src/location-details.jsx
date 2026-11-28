@@ -46,6 +46,7 @@ export default function DetailsPage() {
     return (
         <main>
             <div className="item-details-body">
+                <Link className='back-button' to='/'>Back</Link>
                 <section className="attraction-details">
                     {/* Name of Attraction  */}
                     <h1 className="attraction-name">{location.name}</h1>
@@ -68,7 +69,6 @@ export default function DetailsPage() {
                         <button className="favourite-button" onClick={() => setFav(!fav)}>{fav ? 'Favourited' : 'Favourite'}</button>
                         <button className="review">Review</button>
                     </div>
-                    
                 </section>
             </div>
         </main>
