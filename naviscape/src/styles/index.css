@@ -2,6 +2,7 @@
   --main-theme-color: #cb1b0b;
   --text-header-color: #F0FFF0;
   --background-color: #fbfaf5;
+  --body-border-color: #929696;
 }
 
 * {
@@ -23,12 +24,13 @@ body {
   background: var(--background-color);
 }
 
-a {
+/* changed all a tags to white BAD */
+/* a {
   text-decoration: none;
   color: var(--text-header-color);
   padding: 1rem;
   align-items: center;
-}
+} */
 
 .site-header {
   position: absolute;
@@ -241,19 +243,7 @@ button {
   color: #F0FFF0;
   cursor: pointer;
   margin-left: auto;
-  margin-right: 1rem;
-}
-
-.item-details{
-  position: fixed;
-  height: 100vh;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
-  padding: .5rem;
+  margin-right: 0.5rem;
 }
 
 .site-navigation .button-login {
