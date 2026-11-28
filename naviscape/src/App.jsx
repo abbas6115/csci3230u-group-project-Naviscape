@@ -1,52 +1,16 @@
 import { Suspense, useState } from 'react'
 import './styles/App.css'
-import locations from './places.json'
 import DetailsPage from './location-details'
 import { LoginForm } from './features/auth/LoginForm'
 import { UserStatus } from './features/auth/UserStatus'
-import { BrowserRouter, Route, Routes } from 'react-router-dom' 
+import { Route, Routes } from 'react-router-dom'
 import HeroSection from './components/HeroSection'
-import DisplayCard from './components/DisplayCard'
 
 function App() {
     const [viewLocationDetail, setViewLocationDetail] = useState(null)
     const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false)
     const [currentUser, setCurrentUser] = useState(null)
     const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
-    const [searchQuery, setSearchQuery] = useState("");
-    const [selectedCategory, setSelectedCategory] = useState("All");
-    const [sortOption, setSortOption] = useState("name-ascending");
-
-    // This is so we can extract unique categories from the locations data dynamically
-    const categories = Array.from(new Set(locations.map((location) => location.categories["0"]).filter(Boolean))
-    );
-
-    // Calculating the filtered and sort without mutating the original locations array.
-    const filteredLocations = locations
-        .filter((location) =>
-            location.name ? location.name.toLowerCase().includes(searchQuery.toLowerCase().trim()) : true
-        )
-        .filter((location) =>
-            selectedCategory === "All" || Object.values(location.categories).includes(selectedCategory)
-        )
-        .slice() // Create a shallow copy beforehand, to avoid mutating during sorting
-        .sort((a, b) => {
-            if (sortOption === "name-ascending") {
-                return a.name.localeCompare(b.name);
-            }
-            if (sortOption === "name-descending") {
-                return b.name.localeCompare(a.name);
-            }
-            if (sortOption === "rating-ascending") {
-                return (a.rating || 0) - (b.rating || 0);
-            }
-            if (sortOption === "rating-descending") {
-                return (b.rating || 0) - (a.rating || 0);
-            }
-            return 0; // Default case, should not happen
-
-        });
-
     const handleLoginSuccess = (user) => {
         setCurrentUser(user)
         setIsLoginModalOpen(false)
@@ -69,28 +33,16 @@ function App() {
             </header>
 
             <main id="top">
-                <HeroSection
-                    searchQuery={searchQuery}
-                    onSearchChange={setSearchQuery}
-                    selectedCategory={selectedCategory}
-                    onCategoryChange={setSelectedCategory}
-                    sortOption={sortOption}
-                    onSortChange={setSortOption}
-                    categories={categories}
-                />
-
-                <DisplayCard
-                    locations={filteredLocations}
-                    onLocationSelect={(location) => {
-                        setViewLocationDetail(location)
-                        setIsDetailsModalOpen(true)
-                    }}
-                />
-
-                <Suspense fallback={<p>loading...</p>}>
-                <Routes>
-                    <Route path="/" element={<HeroSection />}></Route>
-                </Routes>
+                <Suspense fallback={<p>Loading...</p>}>
+                    <Routes>
+                        <Route path="/" element={ <HeroSection onLocationSelect={(location) => {
+                                        setViewLocationDetail(location)
+                                        setIsDetailsModalOpen(true)
+                                    }}
+                                />
+                            }
+                        />
+                    </Routes>
                 </Suspense>
 
                 <div className="bottom-city-fader">
