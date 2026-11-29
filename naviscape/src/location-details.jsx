@@ -43,34 +43,32 @@ export default function DetailsPage() {
   if (loadStatus === 'error') return <p>Could not load the location. <Link to="/">Back</Link></p>;
   if (!location) return <p className="location-missing">No such location. <Link to="/">Back</Link></p>;
 
-    return (
-        <main>
-            <div className="item-details-body">
-                <Link className='back-button' to='/'>Back</Link>
-                <section className="attraction-details">
-                    {/* Name of Attraction  */}
-                    <h1 className="attraction-name">{location.name}</h1>
+    return ( 
+      <div className="item-details-body">
+          <Link className='back-button' to='/'>Back</Link>
+          <section className="attraction-details">
+              {/* Name of Attraction  */}
+              <h1 className="attraction-name">{location.name}</h1>
 
-                    {/* <!-- Image of Attraction --> */}
-                    <img src={location.image_link} alt={location.name}></img>
+              {/* <!-- Image of Attraction --> */}
+              <img src={location.image_link} alt={location.name}></img>
 
-                    <article className="location-details">
-                        {/* <!-- Location address --> */}
-                        <p>{location.address}</p>
-                        {/* <!-- Additional information --> */}
-                        <ul className='category-list'>
-                            {location.types.map((key)=>(<li key={key}>{key}</li>))}
-                        </ul>
-                        <div className='open-hours'>
-                            {location.open_hours.map((day)=>(<div key={day}>{day}</div>))}
-                        </div>
-                    </article>
-                    <div >
-                        <button className="favourite-button" onClick={() => setFav(!fav)}>{fav ? 'Favourited' : 'Favourite'}</button>
-                        <button className="review">Review</button>
-                    </div>
-                </section>
-            </div>
-        </main>
+              <article className="location-details">
+                  {/* <!-- Location address --> */}
+                  <p>{location.address}</p>
+                  {/* <!-- Additional information --> */}
+                  <ul className='category-list'>
+                      {location.types.map((key)=>(<li key={key}>{key}</li>))}
+                  </ul>
+                  <div className='open-hours'>
+                      {location.open_hours.map((day)=>(<div key={day}>{day}</div>))}
+                  </div>
+              </article>
+              <div >
+                  <button className="favourite-button" onClick={() => setFav(!fav)}>{fav ? 'Favourited' : 'Favourite'}</button>
+                  <button className="review">Review</button>
+              </div>
+          </section>
+      </div>
     )
 }
