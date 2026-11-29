@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useNavigate } from 'react-router-dom';
 import './styles/App.css'
 import DetailsPage from './location-details'
 import { LoginForm } from './features/auth/LoginForm'
@@ -9,15 +9,19 @@ import HeroSection from './components/HeroSection'
 
 function App() {
     const [currentUser, setCurrentUser] = useState(null)
-    const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
+    const navigate = useNavigate();
     const handleLoginSuccess = (user) => {
-        setCurrentUser(user)
-        setIsLoginModalOpen(false)
+        setCurrentUser(user);
+        navigate('/');
     }
 
     const handleLogout = () => {
         setCurrentUser(null)
     }
+
+    const handleCancelLogin = () => {
+        navigate(-1); // currently set to return to previous page; can also try '/' (return to home page)
+    };
 
     return (
         <>
@@ -26,7 +30,6 @@ function App() {
                     <UserStatus
                         currentUser={currentUser}
                         onLogout={handleLogout}
-                        onRequestLogin={() => setIsLoginModalOpen(true)}
                     />
                 </nav>
             </header>
@@ -34,27 +37,23 @@ function App() {
             <main id="top">
                 <Suspense fallback={<p>Loading...</p>}>
                     <Routes>
-                        <Route path="/" element={ <HeroSection />
+                        <Route path="/" element={ <HeroSection />}/>
+                        <Route path="/location-details/:id" element={<DetailsPage />} />
+                        <Route // login route
+                            path="/login"
+                            element={
+                                <LoginForm
+                                    onLoginSuccess={handleLoginSuccess}
+                                    onCancel={handleCancelLogin}
+                                />
                             }
                         />
-                        <Route path="/location-details/:id" element={<DetailsPage />} />
                     </Routes>
                 </Suspense>
 
                 <div className="bottom-city-fader">
                     <img src="src/assets/city-background.png" alt="City Skyline Background" className="faded-city-img"></img>
                 </div>
-
-                {isLoginModalOpen && (
-                    <div className='modal-overlay'>
-                        <div className='modal-content'>
-                            <LoginForm
-                                onLoginSuccess={handleLoginSuccess}
-                                onCancel={() => setIsLoginModalOpen(false)}
-                            />
-                        </div>
-                    </div>
-                )} 
             </main>
         </>
     )

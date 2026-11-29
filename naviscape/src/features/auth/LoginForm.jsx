@@ -25,26 +25,40 @@ export function LoginForm({ onLoginSuccess, onCancel }) {
     };
 
     return (
-        <form onSubmit={handleSubmit} className='auth-form'>
-            <h2>Log In</h2>
-            {errorMessage && <p classname='error-text'>{errorMessage}</p>}
+        <div className="login-page-container">
+            <form onSubmit={handleSubmit} className="auth-form">
+                <h2>Log In</h2>
+                {errorMessage && <p className="error-text">{errorMessage}</p>}
 
-            <label>
-                Username
-                <input type='text' value={username} onChange={(e) => setUsername(e.target.value)} placeholder='Username' required/>
-            </label>
+                <label>
+                    Username
+                    <input
+                        type='text'
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        placeholder='Username'
+                        required
+                    />
+                </label>
 
-            <label>
-                Password
-                <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} placeholder='' required/>
-            </label>
+                <label>
+                    Password
+                    <input
+                        type='password'
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder=''
+                        required
+                    />
+                </label>
 
-            <div className='auth-actions'>
-                <button type='submit'>Log In</button>
-                {onCancel && (
-                    <button type='button' onClick={onCancel} className='secondary'>Cancel</button>
-                )}
-            </div>
-        </form>
+                <div className="auth-actions">
+                    <button type="submit">Log In</button>
+                    {onCancel && (
+                        <button type='button' onClick={onCancel} classname='secondary'>Cancel</button>
+                    )}
+                </div>
+            </form>
+        </div>
     );
 }
