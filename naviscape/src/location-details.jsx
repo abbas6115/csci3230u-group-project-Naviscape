@@ -2,12 +2,15 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import './styles/detailsPage.css'
 import { PLACESAPI, toLocation, API_KEY } from './locations';
+import { useFavouriteStore, useIsFavourite } from './stores/favourites.js';
 
 export default function DetailsPage() {
     const { id } = useParams();
     const [location, setLocation] = useState(null);
     const [loadStatus, setLoadStatus] = useState('loading');
-    const [fav, setFav] = useState(false)
+
+    const isFavourite = useIsFavourite(id);
+    const toggle = useFavouriteStore((state) => state.toggle);
 
   useEffect(() => {
     setLoadStatus('loading');
@@ -66,7 +69,10 @@ export default function DetailsPage() {
                         </div>
                     </article>
                     <div >
-                        <button className="favourite-button" onClick={() => setFav(!fav)}>{fav ? 'Favourited' : 'Favourite'}</button>
+                        <button className={isFavourite ? 'active' : ''}
+                            onClick={() => toggle(location)}>
+                            {isFavourite ? 'Favourited' : 'Favourite'}
+                          </button>
                         <button className="review">Review</button>
                     </div>
                 </section>
