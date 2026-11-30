@@ -4,6 +4,7 @@ import { Routes, Route, useNavigate } from 'react-router-dom';
 import './styles/App.css'
 import DetailsPage from './location-details'
 import { LoginForm } from './features/auth/LoginForm'
+import { RegisterForm } from './features/auth/RegisterForm'
 import { UserStatus } from './features/auth/UserStatus'
 import HeroSection from './components/HeroSection'
 
@@ -43,6 +44,15 @@ function App() {
                             path="/login"
                             element={
                                 <LoginForm
+                                    onLoginSuccess={handleLoginSuccess}
+                                    onCancel={handleCancelLogin}
+                                />
+                            }
+                        />
+                        <Route // registration route
+                            path="/register"
+                            element={
+                                <RegisterForm
                                     onLoginSuccess={handleLoginSuccess}
                                     onCancel={handleCancelLogin}
                                 />
