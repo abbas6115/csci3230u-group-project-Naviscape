@@ -7,7 +7,7 @@ export default function DisplayCard({locations}) {
                 locations.map((location) => (
                     <LocationCard
                         key={location.id}
-                        {...location}
+                        location={location}
                     />
                 ))
             ) : (

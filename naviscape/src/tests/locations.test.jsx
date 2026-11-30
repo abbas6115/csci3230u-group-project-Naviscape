@@ -27,6 +27,7 @@ test("toLocation maps the API's fields to our object format", () => {
             "Thursday: 6:00 AM – 10:00 PM","Friday: 6:00 AM – 10:00 PM", "Saturday: 8:00 AM – 9:00 PM", "Sunday: 8:00 AM – 9:00 PM"
         ], 
         image_link: null,
+        "reviews": [],
         types: [ "sports activity location", "point of interest", "establishment" ],
         categories: {
             "0": "sports activity location",

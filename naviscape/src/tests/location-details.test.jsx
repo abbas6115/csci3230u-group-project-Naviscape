@@ -30,11 +30,10 @@ test('the favourite turns to favourited when clicked', async () => {
   ));
 
   renderApp();
-
-  const favouriteButton = await screen.findByRole('button', { name: /favourite/i });
+  const favouriteButton = await screen.findByRole('button', { name: /Add to favourites/i });
   await userEvent.click(favouriteButton);
 
-  expect(await screen.findByRole('button', { name: /favourited/i })).toBeTruthy();
+  expect(await screen.findByRole('button', { name: /Saved to favourites/i })).toBeTruthy();
 
 });
 
@@ -60,7 +59,7 @@ test('Renders page', async () => {
               'Sunday: 8:00\u202fAM\u2009–\u20099:00\u202fPM',
             ],
           },
-          photos: '',
+          photos: 'https://example.com',
           types: ['sports_activity_location', 'point_of_interest', 'establishment'],
         }),
       })
@@ -87,7 +86,7 @@ test('Renders page', async () => {
   expect(
     screen.getByRole('img', { name: /audley recreation centre/i })
   ).toBeDefined();
-  expect(screen.getByRole('link', { name: /back/i }).getAttribute('href')).toBe('/');
-  expect(screen.getByRole('button', { name: /^favourite$/i })).toBeDefined();
+  expect(screen.getByRole('link', { name: /all locations/i }).getAttribute('href')).toBe('/');
+  expect(screen.getByRole('button', { name: /^Add to favourites$/i })).toBeDefined();
   expect(screen.getByRole('button', { name: /review/i })).toBeDefined();
 });

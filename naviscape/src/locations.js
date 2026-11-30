@@ -1,8 +1,8 @@
 export const PLACESAPI = "https://places.googleapis.com/v1/places"
 export const API_KEY = import.meta.env.VITE_api_key
- 
-export function getImageLink(photoName, maxWidthPx = 800) {
-  return `https://places.googleapis.com/v1/${photoName}/media?maxWidthPx=${maxWidthPx}&key=${API_KEY}`;
+
+function getImageLink(photoName, maxWidthPx = 800) {
+  return `https://places.googleapis.com/v1/${photoName}/media?maxWidthPx=${maxWidthPx}&key=${encodeURIComponent(API_KEY)}`;
 }
 
 export function toLocation(place){
@@ -10,6 +10,14 @@ export function toLocation(place){
     const primaryImage = place.photos?.[0];
     console.log(place.types)
     const editType = place.types?.map((type)=>type.replaceAll('_',' '))
+    const reviews = place.reviews?.map((review) => ({
+        author: review.authorAttribution?.displayName ?? 'Anonymous',
+        authorPhoto: review.authorAttribution?.photoUri ?? null,
+        rating: review.rating ?? null,
+        text: review.text?.text ?? '',
+        time: review.relativePublishTimeDescription ?? '',
+    })) ?? []
+
 
 
     return{
@@ -20,6 +28,7 @@ export function toLocation(place){
         open_hours: place.regularOpeningHours?.weekdayDescriptions ?? [],
         image_link: primaryImage ? getImageLink(primaryImage.name, 800) : null,
         types: editType ?? [],
+        reviews,
         categories: (editType ?? []).reduce((acc, cat, idx) => {
             acc[String(idx)] = cat;
             return acc;
