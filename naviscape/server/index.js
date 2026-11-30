@@ -3,7 +3,7 @@ import cors from 'cors';
 import bcrypt from 'bcrypt';
 import db from './db.js';
 
-// index.js: sets up Express API routes for the database on port 3001 (/api/login)
+// index.js: sets up Express API routes for the database on port 3001 (/api/login and /api/register)
 
 const app = express();                                  // create Express app instance
 const PORT = 3001;
@@ -45,6 +45,43 @@ app.post('/api/login', async (req, res) => {
         });
     } catch (err) {
         console.error('Login error: ', err);
+        res.status(500).json({ error: 'Internal server error.' });
+    }
+});
+
+// POST /api/register (for registering a new account)
+app.post('/api/register', async (req, res) => {
+    const { username, password, name } = req.body;
+
+    if (!username || !password || !name) {
+        return res.status(400).json({ error: 'All fields are required.' });
+    }
+
+    try {
+        // check the database for account usernames that might already exist
+        const existing = db
+            .prepare('SELECT id FROM users WHERE LOWER(username) = LOWER(?)')
+            .get(username.trim());
+        
+        if (existing) {
+            return res.status(409).json({ error: 'Username is already taken.' });
+        }
+
+        const passwordHash = await bcrypt.hash(password, 10);
+        const defaultAvatar = '/src/assets/default_avatar.png';
+
+        const result = db
+            .prepare('INSERT INTO users (username, password_hash, name, avatar) VALUES (?, ?, ?, ?)')
+            .run(username.trim(), passwordHash, name.trim(), defaultAvatar);
+        
+        res.status(201).json({
+            id: result.lastInsertRowid,
+            username: username.trim(),
+            name: name.trim(),
+            avatar: defaultAvatar
+        });
+    } catch (err) {
+        console.error('Registration error: ', err);
         res.status(500).json({ error: 'Internal server error.' });
     }
 });
