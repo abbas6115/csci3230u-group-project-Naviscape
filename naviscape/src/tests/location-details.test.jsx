@@ -1,4 +1,4 @@
-import { test, expect, vi, afterEach} from 'vitest';
+import { test, expect, vi, afterEach, beforeEach} from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
@@ -15,9 +15,16 @@ function renderApp(route = "/location-details/ChIJMTmTe1cwV0AR58zX8LTvEhM") {
   );
 }
 
+beforeEach(() => {
+  localStorage.clear();
+
+  useFavouriteStore.getState().clear();
+});
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
+
 
 test('the favourite turns to favourited when clicked', async () => {
   vi.stubGlobal('fetch', vi.fn(() =>

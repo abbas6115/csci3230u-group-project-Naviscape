@@ -6,9 +6,7 @@ function getImageLink(photoName, maxWidthPx = 800) {
 }
 
 export function toLocation(place){
-    console.log(place)
     const primaryImage = place.photos?.[0];
-    console.log(place.types)
     const editType = place.types?.map((type)=>type.replaceAll('_',' '))
     const reviews = place.reviews?.map((review) => ({
         author: review.authorAttribution?.displayName ?? 'Anonymous',
