@@ -2,6 +2,7 @@
   --main-theme-color: #cb1b0b;
   --text-header-color: #F0FFF0;
   --background-color: #fbfaf5;
+  --body-border-color: #929696;
 }
 
 * {
@@ -23,12 +24,13 @@ body {
   background: var(--background-color);
 }
 
-a {
+/* changed all a tags to white BAD */
+/* a {
   text-decoration: none;
   color: var(--text-header-color);
   padding: 1rem;
   align-items: center;
-}
+} */
 
 .site-header {
   position: absolute;
@@ -39,17 +41,9 @@ a {
   justify-content: left;
   padding: 1.25rem clamp(1.25rem, 5vw, 5rem);
   color: #000000;
-  /* background: var(--main-theme-color); */
+  background: var(--main-theme-color);
 }
 
-.site-header::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 -20rem;
-  background: var(--main-theme-color);
-  pointer-events: none;
-}
 
 .card {
   width: 330px;
@@ -249,44 +243,7 @@ button {
   color: #F0FFF0;
   cursor: pointer;
   margin-left: auto;
-  margin-right: 1rem;
-}
-
-.item-details{
-  position: fixed;
-  height: 100vh;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
-  padding: .5rem;
-}
-
-.item-detail-body{
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: column; 
-    width: 40%;
-    padding: 1rem;
-    border: var(--body-border-color) solid 1px;
-    color: var(--body-text-color); 
-    background-color: var(--background-color);
-    border-radius: 10px;
-    overflow-y: scroll;
-}
-
-.attraction-details img{
-    height: 10rem;
-    border-radius: 10px;
-    font-size: 1rem;
-}
-.attraction-details .category-list{
-    list-style: none;
-    flex-wrap: wrap;
-    flex-direction: row;
+  margin-right: 0.5rem;
 }
 
 .site-navigation .button-login {

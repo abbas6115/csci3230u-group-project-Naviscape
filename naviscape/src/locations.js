@@ -1,0 +1,55 @@
+export const PLACESAPI = "https://places.googleapis.com/v1/places"
+export const API_KEY = import.meta.env.VITE_api_key
+ 
+export function getImageLink(photoName, maxWidthPx = 800) {
+  return `https://places.googleapis.com/v1/${photoName}/media?maxWidthPx=${maxWidthPx}&key=${API_KEY}`;
+}
+
+export function toLocation(place){
+    console.log(place)
+    const primaryImage = place.photos?.[0];
+    console.log(place.types)
+    const editType = place.types?.map((type)=>type.replaceAll('_',' '))
+
+
+    return{
+        id: place.id,
+        name: place.displayName?.text ?? 'Unknown Place',
+        address: place.formattedAddress ?? '',
+        address_line2: place.formattedAddress ?? '',
+        rating: place.rating ?? null,
+        open_hours: place.regularOpeningHours?.weekdayDescriptions ?? [],
+        image_link: primaryImage ? getImageLink(primaryImage.name, 800) : null,
+        types: editType ?? [],
+        categories: (editType ?? []).reduce((acc, cat, idx) => {
+            acc[String(idx)] = cat;
+            return acc;
+        }, {}),
+    }
+}
+
+export async function searchPlaces(query, signal) {
+    const textQuery = query.trim() || "popular places in Toronto";
+
+    const response = await fetch(`${PLACESAPI}:searchText`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "X-Goog-Api-Key": API_KEY,
+            "X-Goog-FieldMask":
+                "places.id,places.displayName,places.formattedAddress,places.rating,places.types,places.photos,places.regularOpeningHours",
+        },
+        body: JSON.stringify({
+            textQuery,
+            maxResultCount: 12,
+        }),
+        signal,
+    });
+
+    if (!response.ok) {
+        throw new Error(`Google Places search failed (${response.status})`);
+    }
+
+    const data = await response.json();
+    return (data.places ?? []).map(toLocation);
+}
