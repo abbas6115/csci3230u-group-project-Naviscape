@@ -1,8 +1,10 @@
-export function UserStatus({ currentUser, onLogout, onRequestLogin }) {
+import { Link } from 'react-router-dom';
+
+export function UserStatus({ currentUser, onLogout }) {
     if (!currentUser) { // if no user has logged in, return a log in prompt
         return (
             <div className='user-status'>
-                <button onClick={onRequestLogin} className='button-login'>Log In</button>
+                <Link to="/login" className="button-login">Log In</Link>
             </div>
         );
     }
