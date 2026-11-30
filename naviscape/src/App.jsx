@@ -1,23 +1,39 @@
 import { useState } from 'react'
 import { lazy, Suspense } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useNavigate } from 'react-router-dom';
 import './styles/App.css'
 import { LoginForm } from './features/auth/LoginForm'
+import { RegisterForm } from './features/auth/RegisterForm'
 import { UserStatus } from './features/auth/UserStatus'
 import HeroSection from './components/HeroSection'
 
+const STORAGE_KEY = 'currentUser';
+
 function App() {
-    const [currentUser, setCurrentUser] = useState(null)
-    const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
+    // initialize webpage state from localStorage on first render
+    const [currentUser, setCurrentUser] = useState(() => {
+        try {
+            const savedUser = localStorage.getItem(STORAGE_KEY);
+            return savedUser ? JSON.parse(savedUser) : null;
+        } catch {
+            return null;
+        }
+    });
+    const navigate = useNavigate();
     const handleLoginSuccess = (user) => {
-        setCurrentUser(user)
-        setIsLoginModalOpen(false)
+        setCurrentUser(user);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+        navigate('/');
     }
 
     const handleLogout = () => {
-        setCurrentUser(null)
+        setCurrentUser(null);
+        localStorage.removeItem(STORAGE_KEY);
     }
 
+    const handleCancelLogin = () => {
+        navigate('/'); // set to return to home page
+    };
     const DetailsPage = lazy(() => import('./location-details.jsx'));
 
     return (
@@ -27,7 +43,6 @@ function App() {
                     <UserStatus
                         currentUser={currentUser}
                         onLogout={handleLogout}
-                        onRequestLogin={() => setIsLoginModalOpen(true)}
                     />
                 </nav>
             </header>
@@ -35,27 +50,32 @@ function App() {
             <main id="top">
                 <Suspense fallback={<p>Loading...</p>}>
                     <Routes>
-                        <Route path="/" element={ <HeroSection />
+                        <Route path="/" element={ <HeroSection />}/>
+                        <Route path="/location-details/:id" element={<DetailsPage />} />
+                        <Route // login route
+                            path="/login"
+                            element={
+                                <LoginForm
+                                    onLoginSuccess={handleLoginSuccess}
+                                    onCancel={handleCancelLogin}
+                                />
                             }
                         />
-                        <Route path="/location-details/:id" element={<DetailsPage />} />
+                        <Route // registration route
+                            path="/register"
+                            element={
+                                <RegisterForm
+                                    onLoginSuccess={handleLoginSuccess}
+                                    onCancel={handleCancelLogin}
+                                />
+                            }
+                        />
                     </Routes>
                 </Suspense>
 
                 <div className="bottom-city-fader">
-                    <img src="src/assets/city-background.png" alt="City Skyline Background" className="faded-city-img"></img>
+                    <img src="/src/assets/city-background.png" alt="City Skyline Background" className="faded-city-img"></img>
                 </div>
-
-                {isLoginModalOpen && (
-                    <div className='modal-overlay'>
-                        <div className='modal-content'>
-                            <LoginForm
-                                onLoginSuccess={handleLoginSuccess}
-                                onCancel={() => setIsLoginModalOpen(false)}
-                            />
-                        </div>
-                    </div>
-                )} 
             </main>
         </>
     )

@@ -102,7 +102,7 @@ body {
 
 /* .button-login { display: inline-flex; gap: 1.7rem; align-items: center; padding: .85rem 1.2rem; text-decoration: none; font: .7rem Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase; border: 1px solid;} */
 .site-navigation .button-login {
-  display: flex;
+  display: inline-block;
   justify-content: center;
   margin-left: auto;
   margin-top: auto;
@@ -112,6 +112,7 @@ body {
   height: 1.5rem;
   border-color: rgba(0, 0, 0, 0.2);
   color: #000000;
+  text-decoration: none;
 }
 
 .hero-content {
