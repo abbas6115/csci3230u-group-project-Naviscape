@@ -48,3 +48,8 @@ app.post('/api/login', async (req, res) => {
         res.status(500).json({ error: 'Internal server error.' });
     }
 });
+
+// start Express HTTP server, listening on port 3001
+app.listen(PORT, () => {
+    console.log(`Authentication API server running at http://localhost:${PORT}`);
+});
