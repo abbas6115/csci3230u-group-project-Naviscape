@@ -6,10 +6,10 @@ export const useFavouriteStore = create(
         (set) => ({
             saved: [],
 
-            toggle: (recipe) => 
+            toggle: (location) => 
                 set((state) => ({
-                    saved: state.saved.some((r) => r.id === recipe.id) 
-                           ? state.saved.filter((r) => r.id !== recipe.id)
+                    saved: state.saved.some((r) => r.id === location.id) 
+                           ? state.saved.filter((r) => r.id !== location.id)
                            : [...state.saved, recipe],
                 })),
             
