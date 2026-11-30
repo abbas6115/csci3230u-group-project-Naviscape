@@ -3,6 +3,7 @@
 /* Page Layout Wrapper */
 .login-page-container {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: calc(100vh - 120px);
@@ -117,4 +118,22 @@
 
 .auth-actions button.secondary:hover {
   background-color: #eae7dc;
+}
+
+/* Switch between Login & Register */
+.auth-switch-text {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #1c2a26;
+  text-align: center;
+}
+
+.auth-switch-text a {
+  color: var(--main-theme-color);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.auth-switch-text a:hover {
+  text-decoration: underline;
 }

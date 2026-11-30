@@ -4,23 +4,36 @@ import { Routes, Route, useNavigate } from 'react-router-dom';
 import './styles/App.css'
 import DetailsPage from './location-details'
 import { LoginForm } from './features/auth/LoginForm'
+import { RegisterForm } from './features/auth/RegisterForm'
 import { UserStatus } from './features/auth/UserStatus'
 import HeroSection from './components/HeroSection'
 
+const STORAGE_KEY = 'currentUser';
+
 function App() {
-    const [currentUser, setCurrentUser] = useState(null)
+    // initialize webpage state from localStorage on first render
+    const [currentUser, setCurrentUser] = useState(() => {
+        try {
+            const savedUser = localStorage.getItem(STORAGE_KEY);
+            return savedUser ? JSON.parse(savedUser) : null;
+        } catch {
+            return null;
+        }
+    });
     const navigate = useNavigate();
     const handleLoginSuccess = (user) => {
         setCurrentUser(user);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
         navigate('/');
     }
 
     const handleLogout = () => {
-        setCurrentUser(null)
+        setCurrentUser(null);
+        localStorage.removeItem(STORAGE_KEY);
     }
 
     const handleCancelLogin = () => {
-        navigate(-1); // currently set to return to previous page; can also try '/' (return to home page)
+        navigate('/'); // set to return to home page
     };
 
     return (
@@ -48,11 +61,20 @@ function App() {
                                 />
                             }
                         />
+                        <Route // registration route
+                            path="/register"
+                            element={
+                                <RegisterForm
+                                    onLoginSuccess={handleLoginSuccess}
+                                    onCancel={handleCancelLogin}
+                                />
+                            }
+                        />
                     </Routes>
                 </Suspense>
 
                 <div className="bottom-city-fader">
-                    <img src="src/assets/city-background.png" alt="City Skyline Background" className="faded-city-img"></img>
+                    <img src="/src/assets/city-background.png" alt="City Skyline Background" className="faded-city-img"></img>
                 </div>
             </main>
         </>
