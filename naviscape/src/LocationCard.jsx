@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-export default function LocationCard({id, image_link, name, address_line2}){
+export default function LocationCard({id, image_link, name, address}){
     const[fav, setFav] = useState(false);
     const [visited, setVisited] = useState(0);
 
@@ -15,7 +15,7 @@ export default function LocationCard({id, image_link, name, address_line2}){
                 <h3 className="card-title">
                     {name}
                 </h3>
-                <p className="card-text">{address_line2}</p>
+                <p className="card-text">{address}</p>
             
                 <div className="card-actions">
                     <button type="button" onClick={() => setFav(!fav)}>

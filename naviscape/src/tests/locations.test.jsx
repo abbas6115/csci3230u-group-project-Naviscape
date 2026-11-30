@@ -28,6 +28,11 @@ test("toLocation maps the API's fields to our object format", () => {
         ], 
         image_link: null,
         types: [ "sports activity location", "point of interest", "establishment" ],
+        categories: {
+            "0": "sports activity location",
+            "1": "point of interest",
+            "2": "establishment",
+        },
     });
 });
 

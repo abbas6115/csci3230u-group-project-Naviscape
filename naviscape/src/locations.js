@@ -16,7 +16,6 @@ export function toLocation(place){
         id: place.id,
         name: place.displayName?.text ?? 'Unknown Place',
         address: place.formattedAddress ?? '',
-        address_line2: place.formattedAddress ?? '',
         rating: place.rating ?? null,
         open_hours: place.regularOpeningHours?.weekdayDescriptions ?? [],
         image_link: primaryImage ? getImageLink(primaryImage.name, 800) : null,
