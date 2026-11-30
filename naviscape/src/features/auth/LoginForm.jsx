@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-// import { MOCK_USERS } from './mockUsers';
 import '../../styles/LoginForm.css'
 
 export function LoginForm({ onLoginSuccess, onCancel }) {
