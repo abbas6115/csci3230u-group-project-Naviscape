@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 // import { MOCK_USERS } from './mockUsers';
 import '../../styles/LoginForm.css'
 
@@ -72,6 +73,10 @@ export function LoginForm({ onLoginSuccess, onCancel }) {
                     )}
                 </div>
             </form>
+
+            <p className="auth-switch-text">
+                Not a user? <Link to='/register'>Register</Link>
+            </p>
         </div>
     );
 }
