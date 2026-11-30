@@ -21,7 +21,7 @@ export default function SavedDrawer() {
                     <ul className="saved-list">
                         {saved.map((loc) => (
                             <li key={loc.id} className="saved-item">
-                                <img src={loc.image} alt={loc.name} />
+                                <img src={loc.image_link} alt={loc.name} />
                                 <Link to={`/location-details/${loc.id}`}>
                                     <span className="saved-item-name">{loc.name}</span>
                                 </Link>
