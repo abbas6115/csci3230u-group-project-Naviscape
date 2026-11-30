@@ -21,7 +21,7 @@ function App() {
     }
 
     const handleCancelLogin = () => {
-        navigate(-1); // currently set to return to previous page; can also try '/' (return to home page)
+        navigate('/'); // set to return to home page
     };
 
     return (
