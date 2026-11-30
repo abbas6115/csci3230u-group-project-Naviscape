@@ -1,23 +1,42 @@
-import { useState } from 'react'
-import locations from '../places.json'
+import { useState, useEffect } from 'react'
+import { searchPlaces } from '../locations'
 import SearchFilterSortControls from './SearchFilterSortControls'
 import DisplayCard from './DisplayCard'
 
 export default function HeroSection() {
+    const [locations, setLocations] = useState([])
     const [searchQuery, setSearchQuery] = useState('')
     const [selectedCategory, setSelectedCategory] = useState('All')
     const [sortOption, setSortOption] = useState('name-ascending')
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
+
+    useEffect(() => {
+    const controller = new AbortController()
+    const timer = setTimeout(async () => {
+        setLoading(true)
+        setError(null)
+        try {
+            const results = await searchPlaces(searchQuery, controller.signal)
+            setLocations(results)
+        } catch (err) {
+            if (err.name !== 'AbortError') setError(err.message)
+        } finally {
+            if (!controller.signal.aborted) setLoading(false)
+        }
+    }, 350)
+
+    return () => {
+        clearTimeout(timer)
+        controller.abort()
+    }
+}, [searchQuery])
 
     const categories = Array.from(
         new Set(locations.map((location) => location.categories['0']).filter(Boolean))
     )
 
-    const filteredLocations = locations
-        .filter((location) =>
-            location.name
-                ? location.name.toLowerCase().includes(searchQuery.toLowerCase().trim())
-                : true
-        )
+        const filteredLocations = locations
         .filter((location) =>
             selectedCategory === 'All' ||
             Object.values(location.categories).includes(selectedCategory)
@@ -56,9 +75,13 @@ export default function HeroSection() {
                     />
                 </div>
             </section>
-            <DisplayCard
-                locations={filteredLocations}
-            />
+            {loading && <p role="status">Loading places...</p>}
+            {error && <p role="alert">{error}</p>}
+            {!loading && !error && (
+                <DisplayCard
+                    locations={filteredLocations}
+                />
+            )}
         </>
     )
 }
