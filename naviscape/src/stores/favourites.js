@@ -10,7 +10,7 @@ export const useFavouriteStore = create(
                 set((state) => ({
                     saved: state.saved.some((r) => r.id === location.id) 
                            ? state.saved.filter((r) => r.id !== location.id)
-                           : [...state.saved, recipe],
+                           : [...state.saved, location],
                 })),
             
             remove: (id) =>
