@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { lazy, Suspense } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import './styles/App.css'
-import DetailsPage from './location-details'
 import { LoginForm } from './features/auth/LoginForm'
 import { RegisterForm } from './features/auth/RegisterForm'
 import { UserStatus } from './features/auth/UserStatus'
@@ -35,6 +34,7 @@ function App() {
     const handleCancelLogin = () => {
         navigate('/'); // set to return to home page
     };
+    const DetailsPage = lazy(() => import('./location-details.jsx'));
 
     return (
         <>

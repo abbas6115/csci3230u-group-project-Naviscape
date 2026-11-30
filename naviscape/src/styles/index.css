@@ -122,8 +122,9 @@ body {
   align-items: center;
   text-align: center;
   padding: 0 1.25rem;
-  margin-top: 6rem;
+  padding-top: 6rem;
   color: var(--text-header-color);
+  background-color: var(--main-theme-color);
 }
 
 .hero-content p {

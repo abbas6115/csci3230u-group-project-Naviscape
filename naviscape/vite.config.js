@@ -11,5 +11,9 @@ export default defineConfig({
         changeOrigin: true
       }
     }
+  },
+  test: {
+    environment: 'jsdom', // simulated DOM
+    globals: true, // clean up test
   }
 })
