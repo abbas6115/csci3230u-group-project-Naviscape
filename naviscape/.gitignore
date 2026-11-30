@@ -25,4 +25,4 @@ dist-ssr
 *.sw?
 
 # SQLite Database
-naviscape/server/database.sqlite
+/server/database.sqlite
