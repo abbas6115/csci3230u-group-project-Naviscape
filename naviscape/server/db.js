@@ -25,8 +25,9 @@ db.exec(`
 const userCount = db.prepare('SELECT COUNT(*) AS count FROM users').get().count;
 
 if (userCount == 0) {
-    const rounds = 10;                                              // a parameter for password hashing computation (determines how expensive it should be); default is 10
-    const defaultHash = bcrypt.hashSync('password123', rounds);     // hashing the password 'password123' for default seeded accounts
+    // hashing the password 'password123' for default seeded accounts
+    // second parameter for password hashing computation (determines how expensive it should be); default is 10
+    const defaultHash = bcrypt.hashSync('password123', 10);
 
     const insertUser = db.prepare(`
         INSERT INTO users (username, password_hash, name, avatar)
