@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { searchPlaces } from '../locations'
 import SearchFilterSortControls from './SearchFilterSortControls'
 import DisplayCard from './DisplayCard'
+import SavedDrawer from '../SavedDrawer'
 
 export default function HeroSection() {
     const [locations, setLocations] = useState([])
@@ -75,6 +76,8 @@ export default function HeroSection() {
                     />
                 </div>
             </section>
+            <SavedDrawer />
+
             {loading && <p role="status">Loading places...</p>}
             {error && <p role="alert">{error}</p>}
             {!loading && !error && (

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import './styles/App.css'
-import DetailsPage from './location-details'
 import { LoginForm } from './features/auth/LoginForm'
 import { UserStatus } from './features/auth/UserStatus'
 import HeroSection from './components/HeroSection'
@@ -18,6 +17,8 @@ function App() {
     const handleLogout = () => {
         setCurrentUser(null)
     }
+
+    const DetailsPage = lazy(() => import('./location-details.jsx'));
 
     return (
         <>

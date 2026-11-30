@@ -5,17 +5,20 @@ import { PLACESAPI, toLocation, API_KEY } from './locations';
 import { useReviewStore } from './features/reviews/reviewStore';
 
 const EMPTY_COMMENTS = [];
+import { useFavouriteStore, useIsFavourite } from './stores/favourites.js';
 
 export default function DetailsPage() {
     const { id } = useParams();
     const [location, setLocation] = useState(null);
     const [loadStatus, setLoadStatus] = useState('loading');
-    const [fav, setFav] = useState(false);
     const [author, setAuthor] = useState('');
     const [commentText, setCommentText] = useState('');
     const [formError, setFormError] = useState('');
     const userComments = useReviewStore((state) => state.commentsByLocation[id] ?? EMPTY_COMMENTS);
     const addComment = useReviewStore((state) => state.addComment);
+
+    const isFavourite = useIsFavourite(id);
+    const toggle = useFavouriteStore((state) => state.toggle);
 
     function handleCommentSubmit(event) {
         event.preventDefault();
@@ -106,12 +109,12 @@ export default function DetailsPage() {
                                 </div>
                             )}
                             <button
-                                className={`favourite-button${fav ? ' is-favourite' : ''}`}
+                                className={`favourite-button${isFavourite ? ' is-favourite' : ''}`}
                                 type="button"
-                                aria-pressed={fav}
-                                onClick={() => setFav((current) => !current)}
+                                aria-pressed={isFavourite}
+                                onClick={() => toggle(location)}
                             >
-                                {fav ? 'Saved to favourites' : 'Add to favourites'}
+                                {isFavourite ? 'Saved to Favourites' : 'Add to Favourites'}
                             </button>
                         </div>
                     </div>

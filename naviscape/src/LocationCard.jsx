@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useFavouriteStore, useIsFavourite } from './stores/favourites.js';
 
 export default function LocationCard({location}){
     const [visited, setVisited] = useState(0);
-    const [fav, setFav] = useState(false);
 
-
+    const isFavourite = useIsFavourite(location.id);
+    const toggle = useFavouriteStore((state) => state.toggle);
 
     return(
         <div className='card'>
@@ -17,12 +18,12 @@ export default function LocationCard({location}){
                 <h3 className="card-title">
                     {location.name}
                 </h3>
-                <p className="card-text">{location.address_line2}</p>
+                <p className="card-text">{location.address}</p>
             
                 <div className="card-actions">
-                    <button type = "button" 
-                            onClick={() => setFav(!fav)}>
-                            {fav ? 'Favourited' : 'Favourite'}
+                    <button type = "button" className={isFavourite ? 'active' : ''}
+                            onClick={() => toggle(location)}>
+                            {isFavourite ? 'Favourited' : 'Favourite'}
                     </button>
                     <button type="button" onClick={() => setVisited((prev) => prev + 1)}>
                         Visited {visited} times

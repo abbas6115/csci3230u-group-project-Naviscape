@@ -6,9 +6,7 @@ function getImageLink(photoName, maxWidthPx = 800) {
 }
 
 export function toLocation(place){
-    console.log(place)
     const primaryImage = place.photos?.[0];
-    console.log(place.types)
     const editType = place.types?.map((type)=>type.replaceAll('_',' '))
     const reviews = place.reviews?.map((review) => ({
         author: review.authorAttribution?.displayName ?? 'Anonymous',
@@ -19,11 +17,11 @@ export function toLocation(place){
     })) ?? []
 
 
+
     return{
         id: place.id,
         name: place.displayName?.text ?? 'Unknown Place',
         address: place.formattedAddress ?? '',
-        address_line2: place.formattedAddress ?? '',
         rating: place.rating ?? null,
         open_hours: place.regularOpeningHours?.weekdayDescriptions ?? [],
         image_link: primaryImage ? getImageLink(primaryImage.name, 800) : null,
