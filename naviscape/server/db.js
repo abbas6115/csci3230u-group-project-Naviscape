@@ -40,14 +40,14 @@ if (userCount == 0) {
         username: 'alex',
         password_hash: defaultHash,
         name: 'Alex',
-        avatar: '/src/assets/default_avatar.png'
+        avatar: '/default_avatar.png'
     });
 
     insertUser.run({
         username: 'sam',
         password_hash: defaultHash,
         name: 'Sam',
-        avatar: '/src/assets/default_avatar.png'
+        avatar: '/default_avatar.png'
     });
 
     console.log('Seeded initial SQLite accounts: alex, sam');

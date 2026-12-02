@@ -68,7 +68,7 @@ app.post('/api/register', async (req, res) => {
         }
 
         const passwordHash = await bcrypt.hash(password, 10);
-        const defaultAvatar = '/src/assets/default_avatar.png';
+        const defaultAvatar = '/default_avatar.png';
 
         const result = db
             .prepare('INSERT INTO users (username, password_hash, name, avatar) VALUES (?, ?, ?, ?)')
