@@ -6,8 +6,11 @@ import { LoginForm } from './features/auth/LoginForm'
 import { RegisterForm } from './features/auth/RegisterForm'
 import { UserStatus } from './features/auth/UserStatus'
 import HeroSection from './components/HeroSection'
+import cityBg from './assets/city-background.png';
 
 const STORAGE_KEY = 'currentUser';
+
+const DetailsPage = lazy(() => import('./location-details.jsx'));
 
 function App() {
     // initialize webpage state from localStorage on first render
@@ -34,7 +37,6 @@ function App() {
     const handleCancelLogin = () => {
         navigate('/'); // set to return to home page
     };
-    const DetailsPage = lazy(() => import('./location-details.jsx'));
 
     return (
         <>
@@ -74,7 +76,7 @@ function App() {
                 </Suspense>
 
                 <div className="bottom-city-fader">
-                    <img src="/src/assets/city-background.png" alt="City Skyline Background" className="faded-city-img"></img>
+                    <img src={cityBg} alt="City Skyline Background" className="faded-city-img"></img>
                 </div>
             </main>
         </>
