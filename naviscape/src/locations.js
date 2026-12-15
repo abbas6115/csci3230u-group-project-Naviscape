@@ -16,8 +16,6 @@ export function toLocation(place){
         time: review.relativePublishTimeDescription ?? '',
     })) ?? []
 
-
-
     return{
         id: place.id,
         name: place.displayName?.text ?? 'Unknown Place',
@@ -31,6 +29,7 @@ export function toLocation(place){
             acc[String(idx)] = cat;
             return acc;
         }, {}),
+        coords: place.location ? { lat: place.location.latitude, lng: place.location.longitude }: null,
     }
 }
 
