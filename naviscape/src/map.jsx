@@ -19,7 +19,7 @@ export default function MapContainer({location}) {
 
   return (
     <APIProvider apiKey={API_KEY} >
-      <div className="map-container" style={{ height: "40vh", width: "100%" }}>
+      <div className="map-container">
         <Map defaultZoom={DEFAULT_ZOOM} defaultCenter={location.coords} mapId={MAPID}>
           <AdvancedMarker position={location.coords} onClick={() => setOpen(true)}>
             <Pin
