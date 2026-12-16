@@ -109,8 +109,23 @@ Photos load within react component
   rewrite parts? why is it correct?>
 It produced a test using vitest but also jest which wasn’t installed so i modified it to be vitest only
 
+### ENTRY 3: WEBSITE IMRPOVEMENT (RESET FILTER, SR ACCESIBILITY, SPACING)
+**Date:** 2026-12-14
+- **Member:** Ethan
+- **Tool / model:** Gemini
+- **Files:** src/SearchFilterSortControls.jsx,src/App.jsx, src/styles/App.css
+- **Prompt (verbatim):**
 
-### ENTRY 3: SKELATAL STRUCTURE FOR TTL CACHING
+  ```
+  <paste the exact prompt you gave the AI>
+  How can I improve the look of the website?
+  ```
+
+- **What it produced & what I changed:** <1–3 sentences: did you keep it as-is, edit it,
+  rewrite parts? why is it correct?>
+  It provided me with many different changes that would be smart to implement, I used only three. The reset filter button, fixing some of the spacing with the cards and adding a little part for the screen reader for better accesibility. I didn't change a lot of the css it provided for the cards, just minor tweaks to the spacing and so on. For the reset button and screen reader css, I left the code as is.
+
+### ENTRY 4: SKELATAL STRUCTURE FOR TTL CACHING
 - **Date:** 2026-12-16
 - **Member:** HASAN NAWAZ
 - **Tool / model:** GEMINI 

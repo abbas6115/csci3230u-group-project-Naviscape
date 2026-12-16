@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import './styles/detailsPage.css'
 import { PLACESAPI, toLocation, API_KEY } from './locations';
 import { useReviewStore } from './features/reviews/reviewStore';
@@ -85,15 +86,25 @@ export default function DetailsPage() {
                 </Link>
                 <section className="attraction-details">
                     <div className="location-hero">
-                        <div className="location-image-frame">
+                        <motion.div 
+                            className="location-image-frame"
+                            initial={{ opacity: 0, scale: 1 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.35, ease: 'easeOut' }}
+                        >
                             {location.image_link ? (
                                 <img src={location.image_link} alt={location.name} />
                             ) : (
                                 <div className="location-image-placeholder">A place to explore</div>
                             )}
-                        </div>
+                        </motion.div>
 
-                        <div className="location-overview">
+                        <motion.div 
+                            className="location-overview"
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.35, delay: 0.08, ease: 'easeOut' }}
+                        >
                             <p className="location-kicker">Explore Naviscape</p>
                             <h1 className="attraction-name">{location.name}</h1>
                             <p className="location-address">
@@ -110,15 +121,17 @@ export default function DetailsPage() {
                                     <span>Google rating</span>
                                 </div>
                             )}
-                            <button
+                            <motion.button
                                 className={`favourite-button${isFavourite ? ' is-favourite' : ''}`}
                                 type="button"
                                 aria-pressed={isFavourite}
+                                whileTap={{ scale: 0.95 }}
+                                transition={{ duration: 0.15 }}
                                 onClick={() => toggle(location)}
                             >
                                 {isFavourite ? 'Saved to Favourites' : 'Add to Favourites'}
-                            </button>
-                        </div>
+                            </motion.button>
+                        </motion.div>
                     </div>
 
                     <div className="location-facts">
@@ -178,23 +191,30 @@ export default function DetailsPage() {
                                 />
                             </div>
                             {formError && <p className="review-form-error" role="alert">{formError}</p>}
-                            <button type="submit">Post review</button>
+                            <motion.button type="submit" whileTap={{ scale: 0.96 }} transition={{ duration: 0.15 }}>Post review</motion.button>
                             <small>Your review is saved in this browser and is not publicly shared.</small>
                         </form>
 
                         {userComments.map((comment) => (
-                            <article className="location-review" key={comment.id}>
+                            <motion.article 
+                                className="location-review" 
+                                key={comment.id}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.3, ease: 'easeOut' }}
+                            >
                                 <div className="review-avatar review-avatar-fallback" aria-hidden="true">
                                     {comment.author.charAt(0).toUpperCase()}
                                 </div>
                                 <div className="review-content">
                                     <div className="review-heading">
                                         <strong>{comment.author}</strong>
+                                        <span className="review-badge">Saved in this browser</span>
                                         <small>{new Date(comment.createdAt).toLocaleDateString()}</small>
                                     </div>
                                     <p>{comment.text}</p>
                                 </div>
-                            </article>
+                            </motion.article>
                         ))}
                         {location.reviews.length > 0 ? (
                             location.reviews.map((review, index) => (
