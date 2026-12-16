@@ -121,7 +121,8 @@ body {
   align-items: center;
   text-align: center;
   padding: 0 1.25rem;
-  padding-top: 6rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
   color: var(--text-header-color);
   background-color: var(--main-theme-color);
 }
@@ -153,6 +154,10 @@ body {
   background-color: white;
 }
 
+.search-filter-sort-controls .filter-dropdown-list option {
+  font: 0.8rem Arial, sans-serif;
+}
+
 .search-content {
   display: flex;
   align-items: center;
@@ -182,7 +187,7 @@ body {
 /* .search-button { display: flex; align-items: center; justify-content: center; background-color: var(--main-theme-color); color: white; border: none; border-radius: 6px; width: 40px; height: 40px; cursor: pointer; transition: background-color 0.3s ease-in-out; padding-left: 10rem;} */
 
 .display-card {
-  padding-top: 10rem;
+  padding-top: 5rem;
   padding-left: 5rem;
   display: grid;
   grid-template-columns: repeat(2, 330px);

@@ -54,7 +54,7 @@ export default function SearchFilterSortControls({
                     <option value="All">All Categories</option>
                     {categories.map((category) => (
                         <option key={category} value={category}>
-                            {category}
+                            {category = category.charAt(0).toUpperCase() + category.slice(1)}
                         </option>
                     ))}
                 </select>
