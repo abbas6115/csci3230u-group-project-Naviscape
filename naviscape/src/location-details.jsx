@@ -7,6 +7,8 @@ import { useReviewStore } from './features/reviews/reviewStore';
 
 const EMPTY_COMMENTS = [];
 import { useFavouriteStore, useIsFavourite } from './stores/favourites.js';
+import MapContainer from './map.jsx';
+
 
 export default function DetailsPage() {
     const { id } = useParams();
@@ -50,7 +52,7 @@ export default function DetailsPage() {
             signal: controller.signal,
             headers: {
                 'X-Goog-Api-Key': API_KEY,
-                'X-Goog-FieldMask': 'id,displayName,formattedAddress,rating,regularOpeningHours,photos,types,reviews',
+                'X-Goog-FieldMask': 'id,displayName,formattedAddress,rating,regularOpeningHours,photos,types,reviews,location',
             },
         })
             .then((response) => {
@@ -75,7 +77,7 @@ export default function DetailsPage() {
     if (loadStatus === 'loading') return <p>Loading location...</p>;
     if (loadStatus === 'error') return <p>Could not load the location. <Link to="/">Back</Link></p>;
     if (!location) return <p className="location-missing">No such location. <Link to="/">Back</Link></p>;
-
+    
     return (
         <div className="location-page">
             <div className="item-details-body">
@@ -154,6 +156,8 @@ export default function DetailsPage() {
                             )}
                         </section>
                     </div>
+
+                    <MapContainer location={location}/>
 
                     <section id="location-reviews" className="location-reviews" aria-labelledby="location-reviews-title">
                         <div className="reviews-toolbar">
