@@ -16,6 +16,7 @@ test("toLocation maps the API's fields to our object format", () => {
     ]}, 
     photos: "",
     types: [ "sports_activity_location", "point_of_interest", "establishment" ],
+    location: {lat: 43.897591, lng: -79.007502}
     };
   expect(toLocation(place)).toEqual({
         id: "ChIJMTmTe1cwV0AR58zX8LTvEhM", 
@@ -34,6 +35,7 @@ test("toLocation maps the API's fields to our object format", () => {
             "1": "point of interest",
             "2": "establishment",
         },
+        coords: {lat: undefined, lng: undefined}
     });
 });
 

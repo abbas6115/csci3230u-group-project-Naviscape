@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@vis.gl/react-google-maps": "^1.10.2",
     "bcrypt": "^6.0.0",
     "better-sqlite3": "^13.2.0",
     "cors": "^2.8.6",
@@ -32,6 +33,7 @@
     "vitest": "^5.1.2"
   },
   "allowScripts": {
-    "bcrypt@6.0.0": true
+    "bcrypt": true,
+    "better-sqlite3": true
   }
 }
