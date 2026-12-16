@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcrypt';
-import db from './db.js';
+import pool, { initDb } from './db.js';
 
 // index.js: sets up Express API routes for the database on port 3001 (/api/login and /api/register)
 
@@ -10,6 +10,21 @@ const PORT = 3001;
 
 app.use(cors());                                        // handle cross-origin requests
 app.use(express.json());                                // auto-parse incoming JSON requests
+
+// initialize the database
+let dbInitialized = false;
+app.use(async (_req, res, next) => {
+    try {
+        if (!dbInitialized) {
+            await initDb();
+            dbInitialized = true;
+        }
+        next();
+    } catch (err) {
+        console.error('Database initialization error: ', err);
+        res.status(500).json({ error: 'Database connection failed' });
+    }
+});
 
 // POST /api/login
 app.post('/api/login', async (req, res) => {
@@ -21,9 +36,11 @@ app.post('/api/login', async (req, res) => {
 
     try {
         // case-insensitive username lookup
-        const user = db
-            .prepare('SELECT * FROM users WHERE LOWER(username) = LOWER(?)')
-            .get(username.trim());
+        const { rows } = await pool.query(
+            'SELECT id, username, password_hash, name, avatar FROM users WHERE LOWER(username) = LOWER($1)',
+            [username.trim()]
+        );
+        const user = rows[0];
         
         // if the user doesn't exist
         if (!user) {
@@ -37,7 +54,7 @@ app.post('/api/login', async (req, res) => {
         }
 
         // return safe user object (w/o password_hash)
-        res.json({
+        return res.json({
             id: user.id,
             username: user.username,
             name: user.name,
@@ -58,35 +75,44 @@ app.post('/api/register', async (req, res) => {
     }
 
     try {
+        const cleanUsername = username.trim();
+        const cleanName = name.trim();
+
         // check the database for account usernames that might already exist
-        const existing = db
-            .prepare('SELECT id FROM users WHERE LOWER(username) = LOWER(?)')
-            .get(username.trim());
+        const existing = await pool.query(
+            'SELECT id FROM users WHERE LOWER(username) = LOWER($1)',
+            [cleanUsername]
+        );
         
-        if (existing) {
+        if (existing.rows.length > 0) {
             return res.status(409).json({ error: 'Username is already taken.' });
         }
 
         const passwordHash = await bcrypt.hash(password, 10);
         const defaultAvatar = '/default_avatar.png';
 
-        const result = db
-            .prepare('INSERT INTO users (username, password_hash, name, avatar) VALUES (?, ?, ?, ?)')
-            .run(username.trim(), passwordHash, name.trim(), defaultAvatar);
+        const result = await pool.query(
+            `INSERT INTO users (username, password_hash, name, avatar)
+             VALUES ($1, $2, $3, $4)
+             RETURNING id, username, name, avatar`,
+            [cleanUsername, passwordHash, cleanName, defaultAvatar]
+        );
         
-        res.status(201).json({
-            id: result.lastInsertRowid,
-            username: username.trim(),
-            name: name.trim(),
-            avatar: defaultAvatar
-        });
+        return res.status(201).json(result.rows[0]);
     } catch (err) {
+        if (err.code === '23505') {
+            return res.status(409).json({ error: 'Username is already taken.' });
+        }
         console.error('Registration error: ', err);
         res.status(500).json({ error: 'Internal server error.' });
     }
 });
 
-// start Express HTTP server, listening on port 3001
-app.listen(PORT, () => {
-    console.log(`Authentication API server running at http://localhost:${PORT}`);
-});
+// for running locally; if not on Vercel, start Express HTTP server listening on local port 3001
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Authentication API server running at http://localhost:${PORT}`);
+    });
+}
+
+export default app;
