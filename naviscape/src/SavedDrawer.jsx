@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useFavouriteStore } from './stores/favourites';
 import { Link } from 'react-router-dom';
+import './styles/SavedDrawer.css';
 
 export default function SavedDrawer() {
     const [open, setOpen] = useState(false);
