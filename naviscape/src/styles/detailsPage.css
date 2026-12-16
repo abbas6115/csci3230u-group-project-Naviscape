@@ -370,8 +370,14 @@
   }
 }
 
+.map-container {
+  height: 40vh;
+  width: 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .item-details-body .favourite-button {
     transition: none;
   }
 }
+
