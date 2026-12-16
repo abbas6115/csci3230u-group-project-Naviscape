@@ -30,6 +30,7 @@ I implemented an in-memory time-to-live(TTL) cache for `searchPlaces` using a Ja
 - **Query Normalization:** Search strings are normalized (trimming extra whitespace and standardizing casing) so when inputs that are essentially the same: like `"  Cafe "` and `"cafe"` they will resolve to the same cache key.
 - **Cancellation Handling (`AbortController`):** Integrated `AbortController` support so requests can be cancelled cleanly if a search is cut short or replaced, keeping aborted requests from leaving bad or stale results behind.
 
+[![Watch the video](https://youtu.be/Cz_AhOp1KbU)](https://youtu.be/Cz_AhOp1KbU)
 
 **SOURCES**
 1. https://www.cloudflare.com/learning/cdn/glossary/time-to-live-ttl/
